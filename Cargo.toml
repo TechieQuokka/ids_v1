@@ -1,0 +1,36 @@
+[package]
+name = "ids"
+version = "0.1.0"
+edition = "2021"
+
+# 학습 포인트: [[bin]] 없이 src/main.rs가 기본 바이너리
+[dependencies]
+# 패킷 캡처: libpcap C 라이브러리 Rust 바인딩
+# 실제 NIC에서 raw 패킷을 읽어옴
+pcap = "2"
+
+# 패킷 파싱: Ethernet/IP/TCP/UDP 레이어를 구조체로 디코딩
+pnet = "0.35"
+
+# 구조화 로깅: println! 대신 tracing 써야 레벨 필터링, 타임스탬프 자동
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Serialize/Deserialize 자동 구현 (경보 JSON 출력용)
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# 타임스탬프
+chrono = { version = "0.4", features = ["serde"] }
+
+# 동시성 안전한 HashMap: std::sync::Mutex<HashMap> 없이 lock-free에 가까운 구현
+# 탐지 룰의 상태(카운터 등)를 여러 스레드에서 공유할 때 사용
+dashmap = "6"
+
+# 정규식: SQLi 패턴 매칭
+regex = "1"
+
+# 설정 파일 파싱 (config/rules.toml)
+toml = "0.8"
+
+urlencoding = "2"
